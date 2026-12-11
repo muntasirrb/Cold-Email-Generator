@@ -16,10 +16,6 @@ Software and AI consulting companies win clients by reaching out to businesses t
 
 ## How it works
 
-<p align="center">
-  <img src="assets/architecture.png" width="85%" alt="Technical architecture and workflow"/>
-</p>
-
 1. **Scrape.** LangChain's `WebBaseLoader` fetches the careers or job page, and the text is cleaned: HTML tags, URLs, special characters and extra white space are removed.
 2. **Extract jobs.** Llama 3.1 reads the page text and returns the job postings as structured JSON with `role`, `experience`, `skills` and `description`.
 3. **Match the portfolio.** The company's portfolio (`my_portfolio.csv`: tech stack → project link) is stored in a ChromaDB vector store. The job's required skills are used as a semantic query, which returns the most relevant portfolio links.
